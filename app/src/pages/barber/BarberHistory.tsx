@@ -12,12 +12,11 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { barberService } from '@/services/api';
-import type { WorkHistory, DailySummary, Appointment } from '@/types';
+import type { WorkHistory, DailySummary } from '@/types';
 import {
   Calendar,
   Clock,
   User,
-  DollarSign,
   Printer,
   Search,
   ChevronLeft,
@@ -31,7 +30,6 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogFooter,
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 
@@ -104,16 +102,22 @@ const BarberHistory: React.FC = () => {
       });
       
       // Adaptamos la data para que el modal y el PDF lo lean igual
-      const customData: DailySummary = {
+    const customData: DailySummary = {
         date: `Del ${startDate} al ${endDate}`,
-        barber: dailySummary?.barber || { first_name: 'Reporte', last_name: 'Personalizado' },
+        // Aquí estaba el error, el objeto de la derecha del || estaba incompleto
+        barber: dailySummary?.barber || { 
+          first_name: 'Reporte', 
+          last_name: 'Personalizado',
+          commission_rate: 50  // <--- AGREGA ESTO AQUÍ TAMBIÉN
+        },
         summary: {
           totalAppointments: res.data.summary.total_appointments,
           completed: res.data.summary.completed,
           pending: 0,
           cancelled: res.data.summary.cancelled,
           totalRevenue: res.data.summary.total_revenue,
-          commissionRate: 50, // Ajustar según tu lógica
+          // Revisa que en 'summary' uses el nombre exacto que te pida tu interfaz (commissionRate o commission_rate)
+          commissionRate: 50, 
           commissionAmount: res.data.summary.total_revenue * 0.5,
           netEarnings: res.data.summary.total_revenue * 0.5
         },
@@ -387,8 +391,7 @@ const BarberHistory: React.FC = () => {
               {dailySummary?.appointments.map((apt, i) => (
                 <tr key={i} className="border-b border-gray-100">
                   <td className="py-2">{format(new Date(apt.appointment_datetime), 'dd/MM HH:mm')}</td>
-                  <td className="py-2 uppercase">{apt.client_name.substring(0, 12)}</td>
-                  <td className="py-2 text-right font-bold">${Number(apt.price).toFixed(2)}</td>
+<td className="py-2 uppercase">{(apt.client_name || 'Cliente').substring(0, 12)}</td>                  <td className="py-2 text-right font-bold">${Number(apt.price).toFixed(2)}</td>
                 </tr>
               ))}
             </tbody>

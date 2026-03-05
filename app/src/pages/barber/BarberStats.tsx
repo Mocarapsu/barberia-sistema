@@ -1,6 +1,7 @@
 // ==========================================
 // ESTADÍSTICAS DEL BARBERO - DISEÑO PREMIUM
-// ==========================================
+// =========================================={}
+import { Badge } from '@/components/ui/badge';
 import React, { useEffect, useState } from 'react';
 import { format, subDays, startOfMonth, endOfMonth } from 'date-fns';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
