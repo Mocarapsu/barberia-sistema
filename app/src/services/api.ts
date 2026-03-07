@@ -3,14 +3,14 @@
 // ==========================================
 import axios from 'axios';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
+const API_URL = import.meta.env.VITE_API_URL || 'https://7ffa-2806-230-1300-c209-fc73-d8b5-798d-9d8a.ngrok-free.app';
 
 const api = axios.create({
   baseURL: API_URL,
   headers: {
     'Content-Type': 'application/json',
   },
-});
+}); 
 
 // Interceptor para agregar el token a las peticiones
 api.interceptors.request.use(
